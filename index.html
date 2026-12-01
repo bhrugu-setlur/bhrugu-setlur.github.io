@@ -43,7 +43,13 @@
         <span class="brand">Bhrugu Setlur</span>
         <p class="subline mono">B.S. Electrical &amp; Computer Engineering · NYU</p>
         <nav class="top-links mono">
-          <a href="./SetlurBhrugu_resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+          <details class="resume-menu">
+            <summary>Resume</summary>
+            <div class="resume-options">
+              <a href="./SetlurBhrugu_resume_software.pdf" target="_blank" rel="noreferrer">Software</a>
+              <a href="./SetlurBhrugu_resume_hardware.pdf" target="_blank" rel="noreferrer">Hardware</a>
+            </div>
+          </details>
           <a href="https://github.com/bhrugu-setlur" target="_blank" rel="noreferrer">GitHub</a>
           <a href="mailto:bhrugu.setlur@gmail.com">Email</a>
         </nav>
@@ -74,9 +80,9 @@
               <span class="b-tiles cores-gpu" aria-hidden="true">
                 <span class="core"><i>SPHERRA</i></span>
                 <span class="core"><i>CPU·RTL</i></span>
+                <span class="core"><i>DROOP</i></span>
                 <span class="core"><i>LINELAB</i></span>
                 <span class="core"><i>GROUPLY</i></span>
-                <span class="core"><i>SHUFFLER</i></span>
                 <span class="core"><i>MOOD·SORT</i></span>
               </span>
             </button>
@@ -369,6 +375,55 @@
               alt="Animated Basys3 board showing the CPU's hexadecimal program counter, red LEDs, cycle count, and memory-status lights changing as a program runs."
             />
             <figcaption>Basys3 board view generated from a full-CPU simulation trace, showing the real PC, register, stall, and halt state.</figcaption>
+          </figure>
+        </article>
+
+        <article class="datasheet">
+          <div class="datasheet-head mono">
+            <span>Project datasheet · power integrity</span>
+            <span>Rust · Sky130 · ngspice</span>
+          </div>
+          <div class="datasheet-grid">
+            <div class="datasheet-copy">
+              <h2>Droop</h2>
+              <p>
+                A Rust simulator that works out how much a chip's power and ground wires
+                sag and bounce each time its clock ticks. I built it for the 8-bit CPU
+                above, on its routed Sky130 layout. It pulls both supply grids out of the
+                layout, finds which cells switch on each of the 444 clock edges in the
+                CPU's demo program, turns every switch into a pulse of current, and steps
+                the grid forward 1 ps at a time. At the chip's worst spots it matches
+                transistor-level ngspice simulation within limits fixed before each check
+                ran.
+              </p>
+              <a
+                class="text-link"
+                href="https://github.com/bhrugu-setlur/droop"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View repository
+              </a>
+            </div>
+            <dl class="spec-table">
+              <div><dt>Grid</dt><dd>Power and ground · about 255,000 points each · 4,360 supply points on top metal</dd></div>
+              <div><dt>Workload</dt><dd>444 clock edges · 10,000 steps of 1 ps per edge and rail</dd></div>
+              <div><dt>Solver</dt><dd>Backward Euler · matrix factored once and reused for every step</dd></div>
+              <div><dt>Result</dt><dd>Worst squeeze 15.65 to 18.80 mV · about 1% of the 1.8 V supply</dd></div>
+              <div><dt>Worst spot</dt><dd>place2595, a buf_12 driving a 400 fF net · ground bounce, not power dip, sets the worst case</dd></div>
+              <div><dt>Verification</dt><dd>Worst-spot squeeze 15.65 mV vs 16.40 mV in ngspice · every check inside a limit frozen before it ran</dd></div>
+              <div><dt>Status</dt><dd>Simulation, not silicon · one workload at the typical corner (1.8 V, 25 °C) · no package model</dd></div>
+            </dl>
+          </div>
+          <figure class="datasheet-media">
+            <img
+              src="./images/droop-edge-237-animation.svg"
+              width="960"
+              height="560"
+              loading="lazy"
+              alt="Animation of clock edge 237 on the CPU's die, 0.6 to 2.4 ns after the edge. Switching cells flash across the die and the whole-chip ground current bursts to 290 mA when the clock reaches 3,824 flip-flops. Later, place2595 and its two neighbors switch, and the squeeze at place2595 peaks at 15.65 mV."
+            />
+            <figcaption>Clock edge 237 replayed on the CPU's die, the edge with the highest traced squeeze. Cells flash as they switch, and place2595 is squeezed by 15.65 mV.</figcaption>
           </figure>
         </article>
 
@@ -671,7 +726,15 @@
         <p class="contact-lede">Based in New York, NY. Email is the fastest way to reach me.</p>
         <ul class="contact-list">
           <li><a href="mailto:bhrugu.setlur@gmail.com">bhrugu.setlur@gmail.com</a></li>
-          <li><a href="./SetlurBhrugu_resume.pdf" target="_blank" rel="noreferrer">Resume</a></li>
+          <li>
+            <details class="resume-menu">
+              <summary>Resume</summary>
+              <div class="resume-options">
+                <a href="./SetlurBhrugu_resume_software.pdf" target="_blank" rel="noreferrer">Software resume</a>
+                <a href="./SetlurBhrugu_resume_hardware.pdf" target="_blank" rel="noreferrer">Hardware resume</a>
+              </div>
+            </details>
+          </li>
           <li><a href="https://github.com/bhrugu-setlur" target="_blank" rel="noreferrer">github.com/bhrugu-setlur</a></li>
           <li><a href="https://www.linkedin.com/in/bhrugu-setlur-931997348" target="_blank" rel="noreferrer">https://www.linkedin.com/in/bhrugu-setlur-931997348</a></li>
         </ul>

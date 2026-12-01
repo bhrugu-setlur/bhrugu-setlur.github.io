@@ -8,27 +8,54 @@ const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 
-test("resume links serve the current resume PDF", () => {
-  const expectedSha256 =
-    "342217435fd71491be239dec61064b43a13bdfbb102e48684cfca068d09e2386";
-  const resumePaths = [
-    path.join(root, "SetlurBhrugu_resume.pdf"),
-    path.join(root, "resume", "SetlurBhrugu_resume.pdf"),
-  ];
+test("resume menus offer the current software and hardware resume PDFs", () => {
+  const expectedSha256 = {
+    "SetlurBhrugu_resume_software.pdf":
+      "cc45063a356fe71809ad234c3c2477fe7b55afa37e653c479f4c486ca82ca5ea",
+    "SetlurBhrugu_resume_hardware.pdf":
+      "558505621f93134858245f4dfefa8796b84a8a95d914d4ac79767c4f74e8ca5c",
+  };
+  const menus = html.match(/<details class="resume-menu">[\s\S]*?<\/details>/g) || [];
 
-  assert.equal(
-    (html.match(/href="\.\/SetlurBhrugu_resume\.pdf"/g) || []).length,
-    2,
-    "Both site resume links should open the supplied resume"
-  );
+  assert.equal(menus.length, 2, "Top bar and Contact should each have a resume menu");
+  for (const menu of menus) {
+    assert.match(menu, /<summary>Resume<\/summary>/);
+    const links = [...menu.matchAll(/href="\.\/([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, Object.keys(expectedSha256), "Menu should list software, then hardware");
+  }
+  assert.doesNotMatch(html, /SetlurBhrugu_resume\.pdf/, "The retired single resume is still linked");
 
-  for (const resumePath of resumePaths) {
-    const actualSha256 = crypto
-      .createHash("sha256")
-      .update(fs.readFileSync(resumePath))
-      .digest("hex");
+  for (const [file, sha256] of Object.entries(expectedSha256)) {
+    for (const resumePath of [path.join(root, file), path.join(root, "resume", file)]) {
+      const actualSha256 = crypto
+        .createHash("sha256")
+        .update(fs.readFileSync(resumePath))
+        .digest("hex");
 
-    assert.equal(actualSha256, expectedSha256, `${resumePath} is not the supplied resume`);
+      assert.equal(actualSha256, sha256, `${resumePath} is not the supplied resume`);
+    }
+  }
+});
+
+test("GitHub profile links go to bhrugu-setlur, not the old username", () => {
+  const profileLinks = html.match(/href="https:\/\/github\.com\/bhrugu-setlur"/g) || [];
+  assert.equal(profileLinks.length, 2, "Top bar and Contact should link the profile");
+
+  // Every file GitHub Pages serves, skipping repo-only folders.
+  const skip = new Set([".git", "docs", "tests", "resume", "node_modules"]);
+  const served = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (skip.has(entry.name)) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(html|js|css|svg)$/.test(entry.name)) served.push(full);
+    }
+  };
+  walk(root);
+
+  for (const file of served) {
+    assert.doesNotMatch(fs.readFileSync(file, "utf8"), /bhrugusetlur-art/, `${file} links the old username`);
   }
 });
 
@@ -69,11 +96,15 @@ test("mobile About portrait is centered in its stacked layout", () => {
   assert.match(aboutPhotoRule, /margin-inline:\s*auto;/);
 });
 
-test("Spherra and CPU datasheets show their README animations", () => {
+test("Spherra, CPU, and Droop datasheets show their README animations", () => {
   const datasheets = html.match(/<article class="datasheet">[\s\S]*?<\/article>/g) || [];
-  const expected = ["./images/spherra-transform-animation.svg", "./images/cpu-fpga-demo.gif"];
+  const expected = [
+    "./images/spherra-transform-animation.svg",
+    "./images/cpu-fpga-demo.gif",
+    "./images/droop-edge-237-animation.svg",
+  ];
 
-  assert.equal(datasheets.length, 2);
+  assert.equal(datasheets.length, 3);
   expected.forEach((src, i) => {
     assert.match(datasheets[i], new RegExp(`<figure class="datasheet-media">[\\s\\S]*src="${src}"`));
     assert.ok(fs.existsSync(path.join(root, src)), `${src} is missing`);
@@ -160,4 +191,23 @@ test("Mood Sorter leads software projects with its repository and demo video", (
   assert.match(moodSorterArticle, /poster="\.\/images\/poster-mood-sorter-demo\.jpg"/);
   assert.ok(fs.existsSync(path.join(root, "videos/mood-sorter-demo.mp4")));
   assert.ok(fs.existsSync(path.join(root, "images/poster-mood-sorter-demo.jpg")));
+});
+
+test("Droop follows the CPU datasheet and has a core beside it on the projects chip", () => {
+  const datasheets = html.match(/<article class="datasheet">[\s\S]*?<\/article>/g) || [];
+  const droop = datasheets[2];
+
+  assert.ok(droop, "Droop datasheet is missing");
+  assert.match(droop, /<h2>Droop<\/h2>/);
+  assert.match(droop, /href="https:\/\/github\.com\/bhrugu-setlur\/droop"/);
+  assert.match(droop, /<dl class="spec-table">/);
+
+  const projectsButton = html.match(
+    /<button class="block b-proj"[\s\S]*?<\/button>/
+  )?.[0];
+  const cores = [
+    ...(projectsButton || "").matchAll(/<span class="core"><i>([^<]*)<\/i><\/span>/g),
+  ].map((m) => m[1]);
+
+  assert.deepEqual(cores.slice(0, 3), ["SPHERRA", "CPU·RTL", "DROOP"]);
 });

@@ -1,0 +1,195 @@
+%-------------------------
+% Resume — Bhrugu Setlur (hardware)
+% Compile with: tectonic SetlurBhrugu_resume_hardware.tex
+%-------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.75in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlist[itemize]{itemsep=0pt, parsep=0pt, topsep=2pt}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-9pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-1pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-2pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-2pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+    {\huge \scshape Bhrugu Setlur} \\ \vspace{2pt}
+    \footnotesize (925) 640-9088 $|$
+    \href{mailto:bhrugu.setlur@gmail.com}{bhrugu.setlur@gmail.com} $|$
+    \href{https://www.linkedin.com/in/bhrugu-setlur-931997348}{linkedin.com/in/bhrugu-setlur-931997348} $|$
+    \href{https://github.com/bhrugu-setlur}{github.com/bhrugu-setlur} $|$
+    \href{https://bhrugu-setlur.github.io/}{bhrugu-setlur.github.io}
+\end{center}
+
+%----------EDUCATION----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {New York University Tandon School of Engineering}{New York, NY}
+      {B.S. Electrical and Computer Engineering \(|\) GPA: 3.74 \(|\) Dean's List: all semesters, 2025-2026}{Expected May 2028}
+      \resumeItemListStart
+        \resumeItem{Current: Embedded Systems (bare-metal C: timers, PWM, ADC), Operating Systems (C on xv6, x86 assembly), Signals \& Systems}
+        \resumeItem{Completed: Computer Architecture \& Digital Logic (Verilog), Data Structures \& Algorithms, Object-Oriented Programming (C++)}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%----------EXPERIENCE----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Generex}{San Francisco, CA}
+      {Embedded Firmware Engineer (Contract)}{Jun 2026 - Present}
+      \resumeItemListStart
+        \resumeItem{Developing STM32G071 firmware for a UPS battery electrolyte-level sensor: 4 time-of-flight sensors, reporting over a BACS bus.}
+        \resumeItem{Separated protocol and alarm logic from the drivers into portable C, covered by 8,444 host checks that run without target hardware.}
+        \resumeItem{Added debounce and sensor-detachment confidence checks so brief bad readings do not trigger false alarms.}
+        \resumeItem{Wrote a Python bus master to test the firmware on an STM32 Nucleo board; it caught 5 defects, then passed 57/57 addressing tests.}
+        \resumeItem{Validated the BACS CRC across 125,323 frames captured from Generex's official Reader and Simulator, with 0 mismatches.}
+        \resumeItem{Fit the current firmware, excluding diagnostics, into about 12 KB of the chip's 36 KB of RAM.}
+      \resumeItemListEnd
+      {\small Tech: C, STM32 HAL, STM32CubeIDE, Arm GCC, I2C, UART, SWD, Python (pyserial)}\vspace{1pt}
+
+    \resumeSubheading
+      {Tokonoma.ai}{San Francisco, CA}
+      {Software Engineering Intern}{Jun 2026 - Aug 2026}
+      \resumeItemListStart
+        \resumeItem{Prototyped a faster vector-search path, cutting median query time 1.95x on a 20,000-chunk corpus with no measured quality loss.}
+        \resumeItem{Measured a 43\% p95 slowdown on filtered searches, then added a rollback switch and per-query OpenTelemetry tracing.}
+        \resumeItem{Built a labeled benchmark that scored 81 duplicate-detection settings; the winning thresholds were adopted on main.}
+        \resumeItem{Built one issue-tracking service for GitHub, GitLab, Jira, and Linear that imports issues and closes them when fixes merge.}
+        \resumeItem{Fixed a clock-skew bug that let stalled jobs report healthy by moving job-lease timing to the database clock.}
+        \resumeItem{Fixed 4 security vulnerabilities, including path traversal and prompt injection in an LLM extraction prompt.}
+      \resumeItemListEnd
+      {\small Tech: Python, Rust, PostgreSQL, pgvector, Kubernetes, Helm, Docker, OpenTelemetry, RAG}\vspace{1pt}
+
+    \resumeSubheading
+      {VIP: High Performance Computing at NYU}{New York, NY}
+      {Virtual Environment Penetration Tester}{Sep 2025 - Present}
+      \resumeItemListStart
+        \resumeItem{Ran an authorized 8-phase penetration test of a Linux VM on GCP, from nmap scans to root via a sudo misconfiguration.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{8-bit CPU with Virtual Memory \& Cache} $|$ \href{https://github.com/bhrugu-setlur/cpu-design}{github.com/bhrugu-setlur/cpu-design}}{Jun 2026 - Aug 2026}
+      \resumeItemListStart
+        \resumeItem{Designed an 8-bit Harvard CPU in Verilog with a 12-instruction ISA, a direct-mapped L1 cache, and a 4-way LRU L2 cache.}
+        \resumeItem{Added virtual memory with a 4-entry TLB and hardware page-table walks, tested by 15 Verilog suites and on a Basys 3 FPGA.}
+        \resumeItem{Built a Basys 3 board interface to watch the CPU run at 1-4 Hz or step by step, with registers, cache, and PC shown live.}
+        \resumeItem{Hardened the core to a routed SkyWater 130 nm layout (GDS) with OpenROAD, with clean DRC and project-deck LVS.}
+        \resumeItem{Met the 10 MHz timing target with 10x headroom (an estimated 103 MHz max), and wrote a two-pass C++ assembler for it.}
+        \resumeItem{\textbf{Open source:} Merged a regression test into \href{https://github.com/cocotb/cocotb/pull/5700}{\textbf{cocotb}}, a widely used Python framework for RTL verification.}
+      \resumeItemListEnd
+      {\small Tech: Verilog, FPGA (Xilinx Artix-7), Vivado, Icarus Verilog, cocotb, GTKWave, OpenROAD, Sky130, C++}\vspace{1pt}
+
+    \resumeProjectHeading
+      {\textbf{Droop} $|$ \textbf{Power-Grid Voltage-Drop Simulator in Rust} $|$ \href{https://github.com/bhrugu-setlur/droop}{github.com/bhrugu-setlur/droop}}{Aug 2026 - Nov 2026}
+      \resumeItemListStart
+        \resumeItem{Built a Rust simulator that predicts where and how much a chip's supply voltage sags while it runs a program.}
+        \resumeItem{Simulated every cell of my 8-bit CPU on its real Sky130 wiring through a whole program run, overnight on a laptop.}
+        \resumeItem{Pinpointed the worst spot to 1 buffer out of the whole chip, with supply noise of 15.7 to 18.8 mV, about 1\% of the 1.8 V supply.}
+        \resumeItem{Showed that ground bounce, not power sag, sets the worst case; a check of the power wire alone would miss more than half of it.}
+        \resumeItem{Matched a transistor-level ngspice simulation of the 28 cells around that spot within 5\%, while covering the full chip.}
+        \resumeItem{Built a one-page chip viewer that maps voltage drop across the die and plots each at-risk cell's voltage over time.}
+      \resumeItemListEnd
+      {\small Tech: Rust, sparse LU/Cholesky (faer), SPICE, ngspice, OpenROAD, Sky130, Python, Docker}\vspace{1pt}
+
+    \resumeProjectHeading
+      {\textbf{Hack the Chip (NYU $\times$ Annapurna Labs)} $|$ \textbf{LLM-to-Verilog Agent on AWS Trainium2}}{Oct 2026}
+      \resumeItemListStart
+        \resumeItem{On a 4-person team, built the checker that simulates Qwen3-8B's Verilog in Icarus Verilog and feeds failures back for repair.}
+        \resumeItem{Audited the checker with 38 planted bugs (all caught); one feedback round fixed a BCD converter to pass 2,048/2,048 hidden checks.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Spherra} $|$ \textbf{Compressed Vector Search in Rust} $|$ \href{https://github.com/bhrugu-setlur/spherra}{github.com/bhrugu-setlur/spherra}}{Aug 2026 - Sep 2026}
+      \resumeItemListStart
+        \resumeItem{Built a Rust vector index that compresses 768-dimensional embeddings 6.3x, from 3,072 to 484 bytes, at 0.92 to 0.98 recall@10.}
+        \resumeItem{Searched 1M vectors in 72 ms median (114 ms p99) on an M1 Pro, and 10M in 3.86 GB of memory, vs. 30 GB for the raw vectors.}
+        \resumeItem{Gave every result a range guaranteed to contain its exact score, so callers know how much to trust each match.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------SKILLS----------
+\section{Skills}
+ \begin{itemize}[leftmargin=0.0in, label={}]
+    \small{\item{
+     \textbf{Languages:} C, C++, C\#, Python, Verilog, Rust, MATLAB, x86 Assembly, SQL, TypeScript, Java \\
+     \textbf{Embedded:} STM32 (Cortex-M0+/M4, HAL, CubeIDE), AVR (ATmega32U4), I2C, UART, ADC, PWM, timers, interrupts, SWD \\
+     \textbf{Lab Equipment:} Oscilloscope, Digital Multimeter, Logic Analyzer \\
+     \textbf{Hardware \& Verification:} FPGA (Artix-7, Vivado), cocotb, Icarus Verilog, GTKWave, ngspice, OpenROAD, Sky130, STA, DRC, LVS \\
+     \textbf{Software \& Tools:} Linux, Git, Docker, Kubernetes, PostgreSQL, OpenTelemetry, QEMU, GDB, AddressSanitizer \\
+     \textbf{AI/ML:} LLM agents, RAG, vector search, product quantization, pgvector
+    }}
+ \end{itemize}
+
+%----------AWARDS----------
+\section{Awards and Honors}
+ \begin{itemize}[leftmargin=0.0in, label={}]
+    \small{\item{
+     \textbf{3rd Place, Code4City Hackathon} $|$ 6th Place, USA Fencing Div. II Nationals
+    }}
+ \end{itemize}
+
+\end{document}

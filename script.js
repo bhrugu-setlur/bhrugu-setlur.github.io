@@ -128,7 +128,26 @@ document.querySelectorAll(".panel .back").forEach((btn) => {
   });
 });
 
+// Resume menus are native <details>. Close one on a click outside it or after a
+// PDF is picked, so it never stays open behind a panel.
+const resumeMenus = document.querySelectorAll(".resume-menu");
+document.addEventListener("click", (event) => {
+  resumeMenus.forEach((menu) => {
+    if (!menu.open) return;
+    if (!menu.contains(event.target) || event.target.closest(".resume-options a")) {
+      menu.open = false;
+    }
+  });
+});
+
 document.addEventListener("keydown", (event) => {
+  // Escape closes an open resume menu before it closes the section panel.
+  const openMenu = event.key === "Escape" && document.querySelector(".resume-menu[open]");
+  if (openMenu) {
+    openMenu.open = false;
+    openMenu.querySelector("summary").focus({ preventScroll: true });
+    return;
+  }
   if (event.key === "Escape" && openSection) {
     close();
     history.pushState(null, "", location.pathname + location.search);

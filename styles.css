@@ -74,8 +74,11 @@ img {
   gap: 0.75rem;
 }
 
+/* Raised above the die scene so the resume menu opens over it. A grid item takes
+   z-index without a position, so .top-links stays anchored to .stage. */
 .topbar {
   text-align: center;
+  z-index: 5;
 }
 
 .brand {
@@ -106,17 +109,79 @@ img {
   letter-spacing: 0.14em;
 }
 
-.top-links a {
+.top-links > a,
+.top-links .resume-menu > summary {
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--rule-2);
   color: var(--ink-2);
   transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
 }
 
-.top-links a:hover {
+.top-links > a:hover,
+.top-links .resume-menu > summary:hover,
+.top-links .resume-menu[open] > summary {
   color: var(--paper);
   background: var(--ink);
   border-color: var(--ink);
+}
+
+/* ---------- Resume menu (top bar and Contact) ---------- */
+
+.resume-menu {
+  position: relative;
+}
+
+.resume-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.resume-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Small chevron that flips when the menu is open. */
+.resume-menu > summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.38em;
+  height: 0.38em;
+  margin-left: 0.6em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.2em) rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.resume-menu[open] > summary::after {
+  transform: translateY(0.05em) rotate(225deg);
+}
+
+.top-links .resume-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  display: grid;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.top-links .resume-options a {
+  padding: 0.6rem 0.85rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.top-links .resume-options a + a {
+  border-top: 1px solid var(--rule);
+}
+
+.top-links .resume-options a:hover {
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .die-scene {
@@ -796,10 +861,29 @@ button.block:hover::after {
   overflow-wrap: anywhere;
 }
 
-.contact-list a:hover {
+.contact-list .resume-menu > summary {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(0.85rem, 2.2vw, 1.02rem);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.25rem;
+  color: var(--ink-2);
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.contact-list a:hover,
+.contact-list .resume-menu > summary:hover,
+.contact-list .resume-menu[open] > summary {
   color: var(--paper);
   background: var(--ink);
   border-color: var(--ink);
+}
+
+/* Indented under the Resume row so the two PDFs read as its children. */
+.contact-list .resume-options {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.7rem 0 0 1.25rem;
 }
 
 /* ---------- Responsive ---------- */
