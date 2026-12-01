@@ -209,3 +209,33 @@ test("filler labels stay off the site", () => {
     assert.ok(!html.includes(marker), `${what} came back`);
   }
 });
+
+test("Exar North leads Experience and links to agathasec.com", () => {
+  const experiencePanel = html.match(
+    /<section class="panel" id="panel-experience"[\s\S]*?<\/section>/
+  )?.[0];
+  const firstRow = experiencePanel?.match(/<li class="xp-row">[\s\S]*?<\/li>/)?.[0];
+
+  assert.ok(firstRow, "Experience panel has no rows");
+  assert.match(firstRow, /<h2>Exar North<\/h2>/);
+  assert.match(firstRow, /Software Engineer \(Contract\) · Remote/);
+  assert.match(firstRow, /Oct 2026 — Present/);
+  assert.match(firstRow, /href="https:\/\/agathasec\.com"/);
+});
+
+test("experience chip has one equal tile per role, in panel order", () => {
+  const expButton = html.match(/<button class="block b-exp"[\s\S]*?<\/button>/)?.[0] || "";
+  const cores = [...expButton.matchAll(/<span class="core"><i>([^<]*)<\/i><\/span>/g)].map((m) =>
+    m[1].replace(/&nbsp;/g, " ")
+  );
+  const roles = [...html.matchAll(/<li class="xp-row">[\s\S]*?<h2>([^<]*)<\/h2>/g)].map((m) => m[1]);
+  const grid = css.match(
+    /\.cores-xp\s*{[\s\S]*?grid-template-columns:\s*(?:repeat\((\d+),\s*1fr\)|1fr);[\s\S]*?grid-template-rows:\s*repeat\((\d+),\s*1fr\);[\s\S]*?}/
+  );
+
+  assert.match(expButton, /class="b-tiles cores-xp"/);
+  assert.deepEqual(cores, ["EXAR NORTH", "TOKONOMA", "GENEREX", "GROWCERY", "NYU VIP"]);
+  assert.equal(roles.length, cores.length, "Each role needs exactly one tile");
+  assert.ok(grid, "Experience tile grid is missing");
+  assert.equal(Number(grid[1] || 1) * Number(grid[2]), cores.length, "Tiles need equal cells, none empty");
+});

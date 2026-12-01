@@ -65,7 +65,8 @@
           <div class="die" role="navigation" aria-label="Site sections, laid out as a chip die floorplan">
             <button class="block b-exp" data-section="experience" type="button">
               <span class="b-name">Experience</span>
-              <span class="b-tiles cores-2x2" aria-hidden="true">
+              <span class="b-tiles cores-xp" aria-hidden="true">
+                <span class="core"><i>EXAR&nbsp;NORTH</i></span>
                 <span class="core"><i>TOKONOMA</i></span>
                 <span class="core"><i>GENEREX</i></span>
                 <span class="core"><i>GROWCERY</i></span>
@@ -168,6 +169,33 @@
         </div>
         <h1>Experience</h1>
         <ol class="xp-list">
+          <li class="xp-row">
+            <p class="xp-when mono">Oct 2026 — Present</p>
+            <div class="xp-body">
+              <h2>Exar North</h2>
+              <p class="xp-role">Software Engineer (Contract) · Remote</p>
+              <p>
+                Built AgathaSec end to end, a multi-tenant web app that scans companies'
+                websites for exposed files and known CVEs, now running as a live pilot.
+                Customers sign in through WorkOS and prove they own a domain through DNS,
+                and ownership is checked again before every scan, so they can only scan
+                sites they own.
+              </p>
+              <p>
+                Scans run as background jobs on a separate worker, with retries, spending
+                limits, and blocks on private IP addresses. Fixed checks run first, then an
+                AI model investigates the relevant paths with a limited set of tools.
+                Compared three scan designs over 216 AI-model trials: adding AI
+                investigation caught all 42 planted issues, against 36 for fixed checks
+                alone. Covered the app with 358 automated tests and took a verified,
+                encrypted backup before every production release. TypeScript, Next.js,
+                Fastify, PostgreSQL, and Redis.
+              </p>
+              <a class="text-link" href="https://agathasec.com" target="_blank" rel="noreferrer">
+                Visit agathasec.com
+              </a>
+            </div>
+          </li>
           <li class="xp-row">
             <p class="xp-when mono">Jun 2026 — Aug 2026</p>
             <div class="xp-body">
