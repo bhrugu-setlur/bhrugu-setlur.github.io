@@ -96,12 +96,12 @@ test("mobile About portrait is centered in its stacked layout", () => {
   assert.match(aboutPhotoRule, /margin-inline:\s*auto;/);
 });
 
-test("Spherra, CPU, and Droop datasheets show their README animations", () => {
+test("Droop, Spherra, and CPU datasheets show their README animations", () => {
   const datasheets = html.match(/<article class="datasheet">[\s\S]*?<\/article>/g) || [];
   const expected = [
+    "./images/droop-edge-237-animation.svg",
     "./images/spherra-transform-animation.svg",
     "./images/cpu-fpga-demo.gif",
-    "./images/droop-edge-237-animation.svg",
   ];
 
   assert.equal(datasheets.length, 3);
@@ -121,13 +121,15 @@ test("projects chip exposes Mood Sorter as its sixth core", () => {
   assert.match(projectsButton, /MOOD·SORT/);
 });
 
-test("projects chip leads with Spherra in place of the fencing rig", () => {
+test("projects chip leads with Droop, then Spherra and the CPU, and leaves out the fencing rig", () => {
   const projectsButton = html.match(
     /<button class="block b-proj"[\s\S]*?<\/button>/
   )?.[0];
-  const firstCore = projectsButton?.match(/<span class="core"><i>([^<]*)<\/i><\/span>/)?.[1];
+  const cores = [
+    ...(projectsButton || "").matchAll(/<span class="core"><i>([^<]*)<\/i><\/span>/g),
+  ].map((m) => m[1]);
 
-  assert.equal(firstCore, "SPHERRA");
+  assert.deepEqual(cores.slice(0, 3), ["DROOP", "SPHERRA", "CPU·RTL"]);
   assert.doesNotMatch(projectsButton, /FENCE·RIG/);
 });
 
@@ -157,28 +159,30 @@ test("projects GPU grid gives all six cores equal-sized cells", () => {
   );
 });
 
-test("Spherra is the first project in the projects panel", () => {
+test("Droop is the first project in the projects panel", () => {
   const projectsPanel = html.match(
     /<section class="panel" id="panel-projects"[\s\S]*?<\/section>/
   )?.[0];
   const firstArticle = projectsPanel?.match(/<article[\s\S]*?<\/article>/)?.[0];
 
   assert.ok(firstArticle, "Projects panel has no project articles");
-  assert.match(firstArticle, /<h2>Spherra<\/h2>/);
-  assert.match(firstArticle, /https:\/\/github\.com\/bhrugu-setlur\/spherra/);
+  assert.match(firstArticle, /<h2>Droop<\/h2>/);
+  assert.match(firstArticle, /href="https:\/\/github\.com\/bhrugu-setlur\/droop"/);
+  assert.match(firstArticle, /<dl class="spec-table">/);
 });
 
-test("Mood Sorter leads software projects with its repository and demo video", () => {
-  const softwareIndex = html.indexOf('<p class="mono eyebrow-sub">Software</p>');
+test("Mood Sorter leads the smaller projects with its repository and demo video", () => {
+  const firstWorkRow = html.indexOf('<article class="work-row');
   const moodSorterIndex = html.indexOf("<h2>Mood Sorter</h2>");
   const lineLabIndex = html.indexOf("<h2>LineLab</h2>");
   const moodSorterArticleStart = html.lastIndexOf("<article", moodSorterIndex);
   const moodSorterArticleEnd = html.indexOf("</article>", moodSorterIndex);
 
-  assert.notEqual(softwareIndex, -1, "Software subsection is missing");
+  assert.notEqual(firstWorkRow, -1, "Smaller project rows are missing");
   assert.notEqual(moodSorterIndex, -1, "Mood Sorter project is missing");
   assert.notEqual(lineLabIndex, -1, "LineLab project is missing");
-  assert.ok(softwareIndex < moodSorterIndex && moodSorterIndex < lineLabIndex);
+  assert.equal(html.lastIndexOf("<article", moodSorterIndex), firstWorkRow);
+  assert.ok(moodSorterIndex < lineLabIndex);
   assert.notEqual(moodSorterArticleStart, -1, "Mood Sorter article start is missing");
   assert.notEqual(moodSorterArticleEnd, -1, "Mood Sorter article end is missing");
 
@@ -193,21 +197,15 @@ test("Mood Sorter leads software projects with its repository and demo video", (
   assert.ok(fs.existsSync(path.join(root, "images/poster-mood-sorter-demo.jpg")));
 });
 
-test("Droop follows the CPU datasheet and has a core beside it on the projects chip", () => {
-  const datasheets = html.match(/<article class="datasheet">[\s\S]*?<\/article>/g) || [];
-  const droop = datasheets[2];
-
-  assert.ok(droop, "Droop datasheet is missing");
-  assert.match(droop, /<h2>Droop<\/h2>/);
-  assert.match(droop, /href="https:\/\/github\.com\/bhrugu-setlur\/droop"/);
-  assert.match(droop, /<dl class="spec-table">/);
-
-  const projectsButton = html.match(
-    /<button class="block b-proj"[\s\S]*?<\/button>/
-  )?.[0];
-  const cores = [
-    ...(projectsButton || "").matchAll(/<span class="core"><i>([^<]*)<\/i><\/span>/g),
-  ].map((m) => m[1]);
-
-  assert.deepEqual(cores.slice(0, 3), ["SPHERRA", "CPU·RTL", "DROOP"]);
+test("filler labels stay off the site", () => {
+  const filler = {
+    'class="b-sub': "U1-U5 labels on die blocks",
+    'class="panel-tag': "U1-U5 labels on panels",
+    "b-fabric": "decorative REV A block on the die",
+    'class="tag"': "category tags on projects",
+    "datasheet-head": "datasheet header strips",
+  };
+  for (const [marker, what] of Object.entries(filler)) {
+    assert.ok(!html.includes(marker), `${what} came back`);
+  }
 });

@@ -8,7 +8,6 @@
   --rule: #d9d9d6;
   --rule-2: #a6a6a2;
   --fill: rgba(16, 16, 16, 0.04);
-  --hatch: rgba(16, 16, 16, 0.07);
   --grid: rgba(16, 16, 16, 0.05);
   --led: #56e7cf;
   --mono: "Courier Prime", ui-monospace, monospace;
@@ -344,14 +343,6 @@ button.block:hover::after {
   line-height: 1.1;
 }
 
-.b-sub {
-  margin-top: 3px;
-  font-size: clamp(0.5rem, 1.05vmin, 0.66rem);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  opacity: 0.62;
-}
-
 /* Blocks with no core tiles get a hatch fill so they read as regions, not gaps. */
 .b-about,
 .b-contact {
@@ -363,32 +354,11 @@ button.block:hover::after {
 }
 
 /* block placement */
-.b-exp     { grid-area: 1 / 1 / 5 / 7; }
+.b-exp     { grid-area: 1 / 1 / 6 / 7; }
 .b-proj    { grid-area: 1 / 7 / 6 / 13; }
-.b-fabric  { grid-area: 5 / 1 / 6 / 7; }
 .b-about   { grid-area: 6 / 1 / 9 / 5; }
 .b-school  { grid-area: 6 / 5 / 9 / 13; }
 .b-contact { grid-area: 9 / 1 / 11 / 13; }
-
-.b-fabric {
-  align-items: center;
-  justify-content: center;
-  border-color: var(--rule-2);
-  background-color: transparent;
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--hatch) 0 1px,
-    transparent 1px 8px
-  );
-}
-
-.die-mark {
-  font-size: clamp(0.42rem, 1vmin, 0.62rem);
-  text-transform: uppercase;
-  letter-spacing: 0.34em;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
 
 /* core tiles inside blocks */
 .b-tiles {
@@ -485,13 +455,6 @@ button.block:hover::after {
   outline: none;
 }
 
-.panel-tag {
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--ink-3);
-}
-
 .panel h1 {
   margin: 0 0 1.75rem;
   padding-bottom: 0.75rem;
@@ -537,18 +500,6 @@ button.block:hover::after {
 
 .text-link:hover {
   border-bottom-color: var(--ink);
-}
-
-.tag {
-  display: inline-block;
-  margin-bottom: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--ink-3);
-  border: 1px solid var(--rule);
-  padding: 0.26rem 0.6rem;
 }
 
 /* About */
@@ -658,16 +609,8 @@ button.block:hover::after {
   border: 1px solid var(--ink);
 }
 
-.datasheet-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 1.4rem;
-  border-bottom: 1px solid var(--ink);
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--ink-3);
+.datasheet + .datasheet {
+  margin-top: 1.75rem;
 }
 
 .datasheet-grid {
