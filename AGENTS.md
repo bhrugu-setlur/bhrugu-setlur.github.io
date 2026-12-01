@@ -11,7 +11,9 @@
 
 ## Resume
 
-- Source: `resume/SetlurBhrugu_resume.tex`. Build with `tectonic`, then copy the PDF to
-  the repo root. It must stay one page.
-- `tests/portfolio-content.test.js` pins the PDF's SHA-256, so update it after every rebuild.
+- The site offers two resumes from a Resume dropdown: software and hardware. Sources are
+  `resume/SetlurBhrugu_resume_software.tex` and `resume/SetlurBhrugu_resume_hardware.tex`,
+  copied from the owner's working copies in `~/resume/`. Build with `tectonic`, then copy
+  each PDF to the repo root and `resume/`. Each must stay one page.
+- `tests/portfolio-content.test.js` pins both PDFs' SHA-256, so update it after every rebuild.
 - Plain hyphens are deliberate for ATS parsing. Do not change them to en or em dashes.

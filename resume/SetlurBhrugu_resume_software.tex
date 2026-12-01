@@ -1,6 +1,6 @@
 %-------------------------
-% Resume — Bhrugu Setlur
-% Compile with: tectonic SetlurBhrugu_resume.tex
+% Resume — Bhrugu Setlur (software)
+% Compile with: tectonic SetlurBhrugu_resume_software.tex
 %-------------------------
 \documentclass[letterpaper,10pt]{article}
 
@@ -35,7 +35,7 @@
 % Section formatting
 \titleformat{\section}{
   \vspace{-9pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
 
 % Custom commands
 \newcommand{\resumeItem}[1]{
@@ -75,6 +75,7 @@
     \href{https://bhrugu-setlur.github.io/}{bhrugu-setlur.github.io}
 \end{center}
 
+
 %----------EDUCATION----------
 \section{Education}
   \resumeSubHeadingListStart
@@ -82,8 +83,8 @@
       {New York University Tandon School of Engineering}{New York, NY}
       {B.S. Electrical and Computer Engineering \(|\) GPA: 3.74 \(|\) Dean's List: all semesters, 2025-2026}{Expected May 2028}
       \resumeItemListStart
-        \resumeItem{Coursework: Computer Architecture \& Digital Logic (Verilog), Data Structures \& Algorithms, Object-Oriented Programming (C++)}
-        \resumeItem{Planned for Fall 2026: Signals \& Systems, Operating Systems, Embedded Systems Design}
+        \resumeItem{Operating Systems (in progress, Fall 2026): xv6 user programs in C and x86 boot-sector programs in assembly}
+        \resumeItem{Other coursework: Data Structures \& Algorithms, Object-Oriented Programming (C++), Computer Architecture \& Digital Logic}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -92,15 +93,16 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Generex}{San Francisco, CA}
-      {Embedded Firmware Engineer (Contract)}{Jun 2026 - Present}
+      {Exar North \(|\) agathasec.com}{Remote}
+      {Software Engineer (Contract)}{Oct 2026 - Present}
       \resumeItemListStart
-        \resumeItem{Developing STM32G071 firmware for a battery monitor: 4 I2C time-of-flight sensors, reporting over an opto-isolated BACS bus.}
-        \resumeItem{Separated protocol and alarm logic from the drivers into portable C, covered by 8,444 host checks that run without target hardware.}
-        \resumeItem{Designed debounce, hysteresis, and confidence-over-time logic to reject false alarms from condensation, bubbles, and detached sensors.}
-        \resumeItem{Validated the BACS CRC across 125,323 frames captured from Generex's official Reader and Simulator, with 0 mismatches.}
-        \resumeItem{Fit the current firmware, excluding diagnostics, into about 12 KB of the chip's 36 KB of RAM.}
+        \resumeItem{Built AgathaSec end to end, a multi-tenant app that scans companies' websites for exposed files and known CVEs, now a live pilot.}
+        \resumeItem{Added WorkOS login and DNS domain-ownership checks, rechecked before every scan, so customers can only scan sites they own.}
+        \resumeItem{Ran scans as background jobs on a separate worker, with retries, spending limits, and blocks on private IP addresses.}
+        \resumeItem{Compared 3 scan designs over 216 AI-model trials; adding AI investigation caught all 42 planted issues vs. 36 for fixed checks alone.}
+        \resumeItem{Covered the app with 358 automated tests and took verified, encrypted backups before every production release.}
       \resumeItemListEnd
+      {\small Tech: TypeScript, Next.js, React, Fastify, PostgreSQL, Drizzle, Redis, BullMQ, WorkOS, Docker, DigitalOcean}\vspace{1pt}
 
     \resumeSubheading
       {Tokonoma.ai}{San Francisco, CA}
@@ -108,13 +110,22 @@
       \resumeItemListStart
         \resumeItem{Prototyped a faster vector-search path, cutting median query time 1.95x on a 20,000-chunk corpus with no measured quality loss.}
         \resumeItem{Caught a filtered-search slowdown in review and added a tested exact-search fallback plus per-query monitoring.}
-        \resumeItem{Built a labeled benchmark to tune duplicate detection, scoring 81 configurations against matching and non-matching record pairs.}
         \resumeItem{Built one issue-tracking service for GitHub, GitLab, Jira, and Linear that imports issues and closes them when fixes merge.}
-        \resumeItem{Reviewed the split of a 2,851-line store module, fixing clock-mismatch timeouts and stalled jobs that falsely reported healthy.}
-        \resumeItem{Fixed 5 security vulnerabilities, including prompt injection in an LLM-based extraction path.}
+        \resumeItem{Fixed a clock-skew bug that let stalled jobs report healthy by moving job-lease timing to the database clock.}
+        \resumeItem{Fixed 5 security vulnerabilities, including prompt injection in a Claude-based extraction path.}
         \resumeItem{Built passwordless email sign-in and a protected coming-soon dashboard for the company website.}
       \resumeItemListEnd
-      {\small Tech: Python, Rust, PostgreSQL, pgvector, Kubernetes, Helm, Docker, OpenTelemetry, Quickwit, OAuth 2.1, MCP, RAG}\vspace{3pt}
+      {\small Tech: Python, Rust, PostgreSQL, pgvector, Kubernetes, Helm, Docker, OpenTelemetry, OAuth 2.1, Claude API, MCP, RAG}\vspace{1pt}
+
+    \resumeSubheading
+      {Generex}{San Francisco, CA}
+      {Embedded Firmware Engineer (Contract)}{Jun 2026 - Present}
+      \resumeItemListStart
+        \resumeItem{Developing STM32 firmware in C for a UPS battery electrolyte-level sensor with 4 time-of-flight sensors, reporting over BACS.}
+        \resumeItem{Separated protocol and alarm logic from the drivers into portable C, covered by 8,444 host checks that run without target hardware.}
+        \resumeItem{Designed debounce, hysteresis, and confidence-over-time logic to reject false alarms from condensation, bubbles, and detached sensors.}
+        \resumeItem{Validated the BACS CRC across 125,323 frames captured from Generex's official Reader and Simulator, with 0 mismatches.}
+      \resumeItemListEnd
 
     \resumeSubheading
       {Growcery \(|\) growcery.us}{New York, NY}
@@ -123,14 +134,13 @@
         \resumeItem{Launched a two-sided marketplace and integrated Stripe payments with Apple Pay and automatic platform-fee collection.}
         \resumeItem{Implemented radius-based seller search with Supabase and Mapbox, plus in-app messaging and seller listing tools.}
       \resumeItemListEnd
+      {\small Tech: TypeScript, React, Next.js, Supabase (PostgreSQL), Stripe, Mapbox, Tailwind CSS}\vspace{1pt}
 
     \resumeSubheading
       {VIP: High Performance Computing at NYU}{New York, NY}
       {Virtual Environment Penetration Tester}{Sep 2025 - Present}
       \resumeItemListStart
-        \resumeItem{Ran an authorized 8-phase penetration test in a GCP lab: scanned with nmap, then cracked MD5 hashes from an open FTP share.}
-        \resumeItem{Used SQL injection to dump the database, path traversal to read an SSH key, and command injection to open a reverse shell.}
-        \resumeItem{Recovered credentials from an exposed .git, escalated to root via a sudo misconfiguration, then reused passwords from FTP to SSH.}
+        \resumeItem{Ran an authorized 8-phase penetration test in a GCP lab, chaining SQL injection, path traversal, and command injection to root.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -145,23 +155,20 @@
         \resumeItem{Built a Rust vector index that compresses 768-dimensional embeddings 6.3x, from 3,072 bytes to 484 bytes per vector.}
         \resumeItem{Spread values evenly with a randomized Hadamard transform, stored 4-bit codes per coordinate, and product-quantized the error.}
         \resumeItem{Reached 0.92 to 0.98 recall@10 against exact search on up to 1M real search-query and synthetic embeddings.}
-        \resumeItem{Raised recall@10 from 0.9095 to 0.9255 with no extra storage by dividing each refined score by its rebuilt vector's length.}
-        \resumeItem{Searched 1M vectors in 72 ms median and 114 ms p99 latency on an M1 Pro, and 10M vectors within 3.86 GB of peak memory.}
-        \resumeItem{Verified the fast scan kernel against a reference scorer on 2,073,760 scores with 0 differences.}
+        \resumeItem{Searched 1M vectors in 72 ms median (114 ms p99) on an M1 Pro, and 10M in 3.86 GB of memory, vs. 30 GB for the raw vectors.}
+        \resumeItem{Gave every result a range guaranteed to contain its exact score, so callers know how much to trust each match.}
       \resumeItemListEnd
-      {\small Tech: Rust, Product Quantization, k-means, Hadamard Transform, MS MARCO, DPR, SciFact, MovieLens, synthetic correlated vectors}\vspace{3pt}
+      {\small Tech: Rust, Product Quantization, k-means, Hadamard Transform, MS MARCO, DPR, SciFact, MovieLens}\vspace{1pt}
 
     \resumeProjectHeading
       {\textbf{8-bit CPU with Virtual Memory \& Cache} $|$ \href{https://github.com/bhrugu-setlur/cpu-design}{github.com/bhrugu-setlur/cpu-design}}{Jun 2026 - Aug 2026}
       \resumeItemListStart
         \resumeItem{Designed an 8-bit Harvard CPU in Verilog with a 12-instruction ISA, a direct-mapped L1 cache, and a 4-way LRU L2 cache.}
         \resumeItem{Added virtual memory with a 4-entry TLB and hardware page-table walks, tested by 15 Verilog suites and on a Basys 3 FPGA.}
-        \resumeItem{Flushed the TLB on page-table writes and froze the CPU on page faults, showing the faulting address on the Basys 3 LEDs.}
-        \resumeItem{Hardened the core to GDS on SkyWater 130 nm with OpenROAD: 12,778 cells, clean DRC, and project-deck LVS on all 146 pairs.}
-        \resumeItem{Met the 10 MHz timing target with 90.29 ns of worst setup slack, and wrote a two-pass C++ assembler for the CPU's programs.}
+        \resumeItem{Wrote a two-pass C++ assembler that resolves labels and reports duplicate or undefined labels with line numbers.}
         \resumeItem{\textbf{Open source:} Merged a regression test into \href{https://github.com/cocotb/cocotb/pull/5700}{\textbf{cocotb}}, a widely used Python framework for RTL verification.}
       \resumeItemListEnd
-      {\small Tech: Verilog, RTL Design, FPGA (Xilinx Artix-7), Vivado, Icarus Verilog, cocotb, GTKWave, OpenROAD, Sky130, C++}\vspace{3pt}
+      {\small Tech: Verilog, C++, Python (cocotb), FPGA (Xilinx Artix-7), Vivado, Icarus Verilog}\vspace{1pt}
 
   \resumeSubHeadingListEnd
 
@@ -169,10 +176,11 @@
 \section{Skills}
  \begin{itemize}[leftmargin=0.0in, label={}]
     \small{\item{
-     \textbf{Languages:} Verilog, C, C++, Python, Rust, TypeScript, SQL, Java, C\# \\
-     \textbf{AI/ML:} RAG, semantic search, vector embeddings (pgvector), HNSW, LLM agents, Model Context Protocol (MCP) \\
-     \textbf{Frameworks \& Tools:} React, Next.js, Node.js, FastAPI, PostgreSQL, Supabase, Kubernetes, Helm, Docker, OpenTelemetry, Git, GCP, Vercel, Nmap, sqlmap \\
-     \textbf{Hardware \& Verification:} RTL Design, ASIC Physical Design (OpenROAD, Sky130), STA, DRC, LVS, FPGA (Xilinx Artix-7), Vivado, Icarus Verilog, cocotb, GTKWave, STM32 (ARM Cortex-M0+), I2C, UART
+     \textbf{Languages:} Python, Java, TypeScript, JavaScript, Rust, C, C++, SQL, C\#, Verilog \\
+     \textbf{Web \& Backend:} React, Next.js, Node.js, Fastify, FastAPI, PostgreSQL, Redis, Supabase, Stripe, OAuth 2.1 \\
+     \textbf{AI:} Claude API, LLM agents, Model Context Protocol (MCP), RAG, semantic search, vector embeddings (pgvector), HNSW \\
+     \textbf{Tools \& Cloud:} Git, Docker, Kubernetes, Helm, GCP, DigitalOcean, Vercel, OpenTelemetry, Nmap, sqlmap \\
+     \textbf{Hardware \& Embedded:} STM32 (ARM Cortex-M0+), I2C, UART, FPGA (Xilinx Artix-7), cocotb, OpenROAD (Sky130)
     }}
  \end{itemize}
 
