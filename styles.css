@@ -369,7 +369,11 @@ button.block:hover::after {
   margin-top: clamp(4px, 0.8vmin, 10px);
 }
 
-.cores-2x2 { grid-template-columns: repeat(2, 1fr); }
+/* One equal-height stripe per role, newest on top. */
+.cores-xp {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(5, 1fr);
+}
 
 /* GPU floorplan: all six projects use equal-sized cells. */
 .cores-gpu {
