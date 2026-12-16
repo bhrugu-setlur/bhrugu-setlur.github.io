@@ -11,9 +11,9 @@ const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 test("resume menus offer the current software and hardware resume PDFs", () => {
   const expectedSha256 = {
     "SetlurBhrugu_resume_software.pdf":
-      "cc45063a356fe71809ad234c3c2477fe7b55afa37e653c479f4c486ca82ca5ea",
+      "2c6834cad57337fdf05a77ca89fb9adf8e175bb4910f668d863870228f58a7f2",
     "SetlurBhrugu_resume_hardware.pdf":
-      "558505621f93134858245f4dfefa8796b84a8a95d914d4ac79767c4f74e8ca5c",
+      "d10c8b4e890b9dd8256b6a4a0fb0bf9a9b0fa0010055cd27cbceae8d90504ee5",
   };
   const menus = html.match(/<details class="resume-menu">[\s\S]*?<\/details>/g) || [];
 
