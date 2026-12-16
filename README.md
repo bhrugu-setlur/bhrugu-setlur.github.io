@@ -1,1 +1,1 @@
-https://bhrugu-setlur.github.io
+https://bhrugusetlur.com
